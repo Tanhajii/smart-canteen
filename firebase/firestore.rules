@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Auth check helper
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    match /users/{userId} {
+      // Allow reading profiles for dashboard/mapping (relaxed for college project)
+      allow read: if true;
+      // Allow write during registration or by the owner
+      allow write: if request.auth != null; 
+    }
+
+    match /menu/{menuId} {
+      // Allow public read and write for seeding
+      allow read, write: if true;
+    }
+
+    match /settings/{settingId} {
+      // Allow public read and write for system config
+      allow read, write: if true;
+    }
+
+    match /pickup_slots/{slotId} {
+      // Allow public read and write for slot management
+      allow read, write: if true;
+    }
+
+    match /orders/{orderId} {
+      allow read, write: if request.auth != null;
+    }
+
+    match /rewards/{rewardId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+  }
+}

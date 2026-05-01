@@ -1,0 +1,59 @@
+{
+  "__description__": "Sample Firestore Schema for Smart Canteen System",
+  "collections": {
+    "users": {
+      "user123": {
+        "userId": "user123",
+        "name": "Sam",
+        "email": "sam@student.college.edu",
+        "points": 50
+      }
+    },
+    "menu": {
+      "item1": {
+        "itemId": "item1",
+        "name": "Masala Dosa",
+        "category": "Breakfast",
+        "price": 60,
+        "available": true
+      },
+      "item2": {
+        "itemId": "item2",
+        "name": "Veg Thali",
+        "category": "Lunch",
+        "price": 100,
+        "available": true
+      }
+    },
+    "orders": {
+      "order1": {
+        "orderId": "A123",
+        "userId": "user123",
+        "items": [
+          {
+            "itemId": "item1",
+            "name": "Masala Dosa",
+            "qty": 2,
+            "price": 60
+          }
+        ],
+        "totalAmount": 120,
+        "timeSlot": "10:30-10:45",
+        "status": "pending",
+        "createdAt": "Timestamp(2023-10-01T12:00:00Z)"
+      }
+    },
+    "rewards": {
+      "reward1": {
+        "rewardId": "reward1",
+        "name": "Free Tea",
+        "pointsRequired": 100
+      },
+      "reward2": {
+        "rewardId": "reward2",
+        "name": "Free Coke",
+        "pointsRequired": 150
+      }
+    }
+  }
+}
