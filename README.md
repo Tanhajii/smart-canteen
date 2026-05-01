@@ -104,6 +104,3 @@ npm run dev
 - Never commit real Razorpay secret keys to version control.
 
 ---
-
-## 📄 License
-MIT
